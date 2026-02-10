@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    /*flex-direction: column;*/
+    width: fit-content;
+    height: fit-content;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    background-color: red;
+    border-radius: 12px;
+    margin: auto;
+    padding: 20px;
+}
+
+/*.grid-row {
+    display: flex;
+    justify-content: center;
+}*/
+
+.grid-row-el {
+  border: 1px solid black;
+  box-sizing: border-box;
+  background-color: white;
+  
+}
