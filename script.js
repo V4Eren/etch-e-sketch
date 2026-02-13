@@ -15,4 +15,13 @@ function createGrid(res) {
     }
 }
 
-createGrid(40)
+
+let size = 16;
+createGrid(size)
+
+const cells = document.querySelectorAll(".grid-row-el");
+cells.forEach((cell) => {
+    cell.addEventListener('mouseover', () => {
+        cell.style.backgroundColor = 'black';
+    })
+})
