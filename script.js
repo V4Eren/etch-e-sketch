@@ -35,13 +35,13 @@ const btn = document.querySelector("#resize-btn");
 btn.addEventListener('click', () => {
     console.log("clicked")
     size = Number(prompt("Select new size"));
-    if(size <= 1 || size >= 100) {
+    if(size <= 1 || size > 100) {
         alert('Invalid size.');
     }else {
         const cells = document.querySelectorAll(".grid-row-el");
         cells.forEach((cell) => {
             cell.parentNode.removeChild(cell);
         });
+        createGrid(size);
     }
-    createGrid(size);
 })
