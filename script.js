@@ -13,15 +13,35 @@ function createGrid(res) {
         }
         grid.appendChild(grid_row);
     }
+
+    draw();
 }
 
+// mouse-over effect function
+function draw() {
+    const cells = document.querySelectorAll(".grid-row-el");
+    cells.forEach((cell) => {
+        cell.addEventListener('mouseover', () => {
+            cell.style.backgroundColor = 'black';
+        })
+    })
+}
 
 let size = 16;
 createGrid(size)
 
-const cells = document.querySelectorAll(".grid-row-el");
-cells.forEach((cell) => {
-    cell.addEventListener('mouseover', () => {
-        cell.style.backgroundColor = 'black';
-    })
+// resize button
+const btn = document.querySelector("#resize-btn");
+btn.addEventListener('click', () => {
+    console.log("clicked")
+    size = Number(prompt("Select new size"));
+    if(size <= 1 || size >= 100) {
+        alert('Invalid size.');
+    }else {
+        const cells = document.querySelectorAll(".grid-row-el");
+        cells.forEach((cell) => {
+            cell.parentNode.removeChild(cell);
+        });
+    }
+    createGrid(size);
 })
